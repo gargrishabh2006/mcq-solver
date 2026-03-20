@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MCQ Solver Settings</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f172a; color: #e2e8f0; min-width: 380px; padding: 20px; }
+
+        .container { max-width: 520px; margin: auto; }
+
+        h1 { font-size: 22px; margin-bottom: 6px; color: #f1f5f9; }
+        .subtitle { color: #94a3b8; font-size: 13px; margin-bottom: 24px; line-height: 1.5; }
+
+        /* Model Section */
+        .model-section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .model-section:hover { border-color: #475569; }
+
+        .model-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .model-header:hover { background: #253347; }
+
+        .model-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .model-badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .badge-gemini { background: #1d4ed8; color: #bfdbfe; }
+        .badge-openai { background: #065f46; color: #a7f3d0; }
+        .badge-grok { background: #7c2d12; color: #fed7aa; }
+
+        .key-count {
+            font-size: 12px;
+            color: #64748b;
+            margin-right: 8px;
+        }
+
+        .chevron {
+            transition: transform 0.2s;
+            color: #64748b;
+            font-size: 12px;
+        }
+        .model-section.open .chevron { transform: rotate(180deg); }
+
+        .model-body {
+            display: none;
+            padding: 0 16px 16px;
+        }
+        .model-section.open .model-body { display: block; }
+
+        .model-hint {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        /* Key Row */
+        .key-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .key-row input {
+            flex: 1;
+            padding: 9px 12px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 13px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .key-row input:focus { border-color: #3b82f6; }
+        .key-row input::placeholder { color: #475569; }
+
+        .key-status {
+            font-size: 14px;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .btn-remove {
+            background: none;
+            border: 1px solid #334155;
+            color: #ef4444;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+        .btn-remove:hover { background: #7f1d1d; border-color: #ef4444; }
+
+        .btn-add {
+            background: none;
+            border: 1px dashed #334155;
+            color: #94a3b8;
+            padding: 8px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.15s;
+        }
+        .btn-add:hover { border-color: #3b82f6; color: #3b82f6; background: #172033; }
+
+        /* Save */
+        .save-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+        .save-btn:hover { background: linear-gradient(135deg, #2563eb, #1d4ed8); transform: translateY(-1px); }
+        .save-btn:active { transform: translateY(0); }
+
+        .status-msg {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            min-height: 20px;
+        }
+        .status-msg.success { color: #10b981; }
+        .status-msg.error { color: #ef4444; }
+
+        .info-box {
+            background: #172033;
+            border: 1px solid #1e3a5f;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+        .info-box strong { color: #60a5fa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ MCQ Solver Settings</h1>
+        <p class="subtitle">Add multiple API keys per model. Keys are tried in order — when one hits the rate limit, the next takes over. If all keys for a model fail, the next model is used.</p>
+
+        <!-- Gemini -->
+        <div class="model-section open" data-model="gemini">
+            <div class="model-header">
+                <div class="model-title">
+                    <span class="model-badge badge-gemini">GEMINI</span>
+                    Google Gemini
+                </div>
+                <div style="display:flex;align-items:center;">
+                    <span class="key-count">0 keys</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </div>
+            <div class="model-body">
+                <div class="model-hint">Keys usually start with <strong>AIza...</strong></div>
+                <div class="keys-list"></div>
+                <button class="btn-add" data-model="gemini">+ Add Gemini Key</button>
+            </div>
+        </div>
+
+        <!-- OpenAI -->
+        <div class="model-section" data-model="openai">
+            <div class="model-header" onclick="toggleSection(this)">
+                <div class="model-title">
+                    <span class="model-badge badge-openai">OPENAI</span>
+                    OpenAI GPT-4o
+                </div>
+                <div style="display:flex;align-items:center;">
+                    <span class="key-count">0 keys</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </div>
+            <div class="model-body">
+                <div class="model-hint">Keys usually start with <strong>sk-...</strong></div>
+                <div class="keys-list"></div>
+                <button class="btn-add" data-model="openai">+ Add OpenAI Key</button>
+            </div>
+        </div>
+
+        <!-- Grok -->
+        <div class="model-section" data-model="grok">
+            <div class="model-header" onclick="toggleSection(this)">
+                <div class="model-title">
+                    <span class="model-badge badge-grok">GROK</span>
+                    xAI Grok
+                </div>
+                <div style="display:flex;align-items:center;">
+                    <span class="key-count">0 keys</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </div>
+            <div class="model-body">
+                <div class="model-hint">Keys usually start with <strong>xai-...</strong></div>
+                <div class="keys-list"></div>
+                <button class="btn-add" data-model="grok">+ Add Grok Key</button>
+            </div>
+        </div>
+
+        <button class="save-btn" id="saveBtn">Save All Keys</button>
+        <div id="status" class="status-msg"></div>
+
+        <div class="info-box">
+            <strong>How it works:</strong> When you press Alt+A, the extension tries each Gemini key first. If all Gemini keys are rate-limited, it falls back to OpenAI, then Grok. Only shows <strong>L</strong> when every single key has been exhausted.<br><br>
+            <strong>⚠️ Tip:</strong> A warning icon appears if a key doesn't match the expected format — it'll still be saved and tried, but double-check you haven't mixed up keys.
+        </div>
+    </div>
+    <script src="options.js"></script>
+</body>
+</html>
