@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+*.html
+!options.html
+!stitch_ui.html
+!spatial_ui.html
+*.exe
+.DS_Store

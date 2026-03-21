@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MCQ Solver Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#b79fff",
+              "tertiary-fixed": "#ff955a",
+              "error-container": "#a70138",
+              "secondary": "#69f6b8",
+              "secondary-dim": "#58e7ab",
+              "on-primary-fixed-variant": "#330b80",
+              "outline-variant": "#40485d",
+              "on-secondary-container": "#e1ffec",
+              "on-secondary": "#005a3c",
+              "on-primary-fixed": "#000000",
+              "primary-fixed": "#ab8ffe",
+              "secondary-fixed": "#69f6b8",
+              "on-tertiary-fixed-variant": "#632800",
+              "primary-fixed-dim": "#9d81f0",
+              "on-tertiary-fixed": "#2e0e00",
+              "tertiary-container": "#f77113",
+              "surface-container-highest": "#192540",
+              "surface": "#060e20",
+              "on-surface": "#dee5ff",
+              "tertiary-dim": "#fd761a",
+              "on-tertiary": "#471a00",
+              "surface-container-high": "#141f38",
+              "inverse-on-surface": "#4d556b",
+              "surface-variant": "#192540",
+              "background": "#060e20",
+              "on-secondary-fixed-variant": "#006544",
+              "on-background": "#dee5ff",
+              "surface-dim": "#060e20",
+              "on-primary-container": "#290070",
+              "on-surface-variant": "#a3aac4",
+              "primary-dim": "#a88cfb",
+              "outline": "#6d758c",
+              "surface-container-lowest": "#000000",
+              "error": "#ff6e84",
+              "primary": "#b79fff",
+              "primary-container": "#ab8ffe",
+              "secondary-fixed-dim": "#58e7ab",
+              "on-error": "#490013",
+              "surface-container-low": "#091328",
+              "tertiary-fixed-dim": "#ff7f2f",
+              "secondary-container": "#006c49",
+              "on-secondary-fixed": "#00452d",
+              "inverse-primary": "#684cb6",
+              "surface-container": "#0f1930",
+              "on-primary": "#361083",
+              "on-error-container": "#ffb2b9",
+              "tertiary": "#ff8439",
+              "surface-bright": "#1f2b49",
+              "on-tertiary-container": "#321000",
+              "error-dim": "#d73357",
+              "inverse-surface": "#faf8ff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top right, #1a103d 0%, #060e20 40%, #000000 100%);
+            min-height: 100vh;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(15, 25, 48, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(64, 72, 93, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  50% { transform: translateX(100%) skewX(-15deg); }
+  100% { transform: translateX(100%) skewX(-15deg); }
+}
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+</style></head>
+<body class="font-body text-on-surface selection:bg-primary/30">
+<!-- Top Navigation Anchor -->
+<header class="sticky top-0 z-50 w-full flex items-center justify-between px-6 py-4 bg-transparent backdrop-blur-xl shadow-[0_8px_32px_0_rgba(183,159,255,0.06)]">
+<div class="text-violet-400 dark:text-violet-300 font-extrabold flex items-center gap-2 font-headline tracking-tight text-xl">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span>MCQ Solver Configuration</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-violet-300 font-headline" href="#">Models</a>
+<a class="text-sm font-medium text-slate-400 hover:brightness-125 transition-all font-headline" href="#">History</a>
+<a class="text-sm font-medium text-slate-400 hover:brightness-125 transition-all font-headline" href="#">Proxy</a>
+<a class="text-sm font-medium text-slate-400 hover:brightness-125 transition-all font-headline" href="#">Advanced</a>
+</nav>
+</header>
+<main class="max-w-3xl mx-auto px-6 py-12 pb-32">
+<!-- Hero Section -->
+<section class="mb-12">
+<h1 class="font-headline font-extrabold text-4xl mb-3 tracking-tight bg-gradient-to-r from-primary to-primary-dim bg-clip-text text-transparent">
+                MCQ Solver API Configuration
+            </h1>
+<p class="text-on-surface-variant font-body text-lg leading-relaxed">
+                Connect your preferred AI models to power your intelligent solver. Your keys are encrypted locally and never sent to our servers.
+            </p>
+</section>
+<!-- Configuration Stack -->
+<div class="space-y-6">
+<!-- Gemini Card (Expanded) -->
+<div class="glass-card rounded-xl overflow-hidden transition-all duration-300 ring-2 ring-primary/20">
+<div class="p-6 flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-primary-container text-on-primary-container">Gemini</span>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">Google Gemini</h3>
+<p class="text-on-surface-variant text-sm">1 key configured</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="expand_less">expand_less</span>
+</div>
+<div class="px-6 pb-8 space-y-4">
+<div class="flex items-center gap-3">
+<div class="flex-grow relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-3 px-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-shadow font-mono text-sm" placeholder="Paste Gemini API Key" type="password" value="sk-••••••••••••••••••••••••"/>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-lg bg-error-container/20 text-error hover:bg-error-container/40 transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<button class="w-full py-4 border-2 border-dashed border-outline-variant/30 rounded-xl flex items-center justify-center gap-2 text-on-surface-variant hover:border-primary/50 hover:text-primary transition-all group">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="font-label font-semibold text-sm">Add Gemini Key</span>
+</button>
+</div>
+</div>
+<!-- OpenAI Card (Collapsed) -->
+<div class="glass-card rounded-xl overflow-hidden hover:bg-white/5 transition-all duration-300">
+<div class="p-6 flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-secondary-container text-on-secondary-container">OpenAI</span>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">OpenAI GPT-4o</h3>
+<p class="text-on-surface-variant text-sm">0 keys configured</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- xAI Card (Collapsed) -->
+<div class="glass-card rounded-xl overflow-hidden hover:bg-white/5 transition-all duration-300">
+<div class="p-6 flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-tertiary-container text-on-tertiary-container">xAI</span>
+<div>
+<h3 class="font-headline font-bold text-lg text-on-surface">xAI Grok</h3>
+<p class="text-on-surface-variant text-sm">0 keys configured</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="mt-12 space-y-6">
+<button class="animate-shimmer w-full py-5 bg-gradient-to-r from-violet-500 to-primary-container rounded-2xl shadow-[0_12px_40px_-8px_rgba(139,92,246,0.5)] hover:shadow-[0_20px_50px_-8px_rgba(139,92,246,0.6)] hover:-translate-y-0.5 active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 border border-white/20 backdrop-blur-md ring-1 ring-inset ring-white/20">
+<span class="material-symbols-outlined font-bold text-white drop-shadow-md" data-icon="save">save</span>
+<span class="font-headline font-extrabold text-white text-lg drop-shadow-md">Save Configuration</span>
+</button>
+<div class="flex gap-4 p-5 rounded-2xl bg-surface-container-high/40 border border-white/5 backdrop-blur-md">
+<span class="material-symbols-outlined text-primary shrink-0" data-icon="info">info</span>
+<p class="text-on-surface-variant text-sm leading-relaxed font-body">
+                    API usage is billed directly by the providers. Ensure your keys have sufficient balance and the necessary model permissions enabled in your provider dashboard.
+                </p>
+</div>
+</div>
+</main>
+<!-- Side Navigation Shell (Hidden on small mobile, visible on wide screens) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-screen w-64 z-40 bg-[#0f1930]/60 backdrop-blur-2xl rounded-r-3xl shadow-2xl flex-col p-8">
+<div class="text-lg font-bold text-violet-300 font-headline mb-12 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+            Command Center
+        </div>
+<div class="space-y-2 flex-grow">
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-violet-500/20 text-violet-200 border-l-4 border-violet-500 font-['Manrope'] text-sm font-medium">
+<span class="material-symbols-outlined text-lg" data-icon="memory">memory</span>
+                Models
+            </div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-colors duration-300 font-['Manrope'] text-sm font-medium">
+<span class="material-symbols-outlined text-lg" data-icon="history">history</span>
+                History
+            </div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-colors duration-300 font-['Manrope'] text-sm font-medium">
+<span class="material-symbols-outlined text-lg" data-icon="lan">lan</span>
+                Proxy
+            </div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-colors duration-300 font-['Manrope'] text-sm font-medium">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+                Advanced
+            </div>
+</div>
+<div class="mt-auto">
+<div class="p-4 rounded-xl bg-surface-container-highest flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">JD</div>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">John Developer</p>
+<p class="text-xs text-on-surface-variant">Pro Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Mobile Bottom NavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 bg-[#060e20]/80 backdrop-blur-lg border-t border-white/10 shadow-[0_-4px_24px_rgba(0,0,0,0.4)] rounded-t-[24px]">
+<div class="flex flex-col items-center justify-center text-violet-400 scale-110">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="font-['Manrope'] text-[10px] font-semibold uppercase tracking-widest">Config</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60 hover:opacity-100 hover:text-violet-300 transition-opacity">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-['Manrope'] text-[10px] font-semibold uppercase tracking-widest">Logs</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60 hover:opacity-100 hover:text-violet-300 transition-opacity">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-['Manrope'] text-[10px] font-semibold uppercase tracking-widest">Help</span>
+</div>
+</nav>
+</body></html>
