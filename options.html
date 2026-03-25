@@ -41,6 +41,72 @@
             <p class="text-on-surface-variant font-body max-w-sm mx-auto">Calibrate your spatial MCQ assistant with high-precision API keys.</p>
         </header>
 
+        <!-- MetaMask Connect Card -->
+        <section class="glass-panel spatial-depth-1 rounded-xl p-6 border border-white/5 mb-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-orange-500/5 to-amber-500/5 pointer-events-none"></div>
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 rounded-full bg-orange-500/10 border border-orange-500/20">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M21.315 3L13.257 9.22l1.54-3.638L21.315 3z" fill="#E2761B"/>
+                            <path d="M2.685 3l7.987 6.28-1.468-3.698L2.685 3z" fill="#E4761B"/>
+                            <path d="M18.394 16.475l-2.144 3.285 4.589 1.264 1.318-4.474-3.763-.075z" fill="#E4761B"/>
+                            <path d="M1.855 16.55l1.308 4.474 4.589-1.264-2.144-3.285-3.753.075z" fill="#E4761B"/>
+                            <path d="M7.498 10.7l-1.278 1.934 4.553.203-.152-4.895L7.498 10.7z" fill="#E4761B"/>
+                            <path d="M16.502 10.7l-3.173-2.808-.102 4.945 4.543-.203L16.502 10.7z" fill="#E4761B"/>
+                            <path d="M7.752 19.76l2.739-1.324-2.363-1.842-.376 3.166z" fill="#E4761B"/>
+                            <path d="M13.499 18.436l2.749 1.324-.386-3.166-2.363 1.842z" fill="#E4761B"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-headline font-bold text-lg">MetaMask Wallet</h3>
+                        <p id="metamaskStatus" class="text-xs text-on-surface-variant">Connect to verify ownership</p>
+                    </div>
+                </div>
+                <button id="metamaskBtn" class="px-5 py-2.5 bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 hover:border-orange-500/60 rounded-full text-orange-400 font-bold text-sm tracking-wide transition-all active:scale-95 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+                    <span id="metamaskBtnText">Connect MetaMask</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- API Request Counter Card -->
+        <section class="glass-panel spatial-depth-1 rounded-xl p-6 border border-white/5 mb-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-primary/5 pointer-events-none"></div>
+            <div class="flex items-center gap-4 mb-4">
+                <div class="p-3 rounded-full bg-primary/10 border border-primary/20">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+                </div>
+                <div>
+                    <h3 class="font-headline font-bold text-lg">API Usage</h3>
+                    <div class="flex items-center gap-2 mt-1">
+                        <p class="text-xs text-on-surface-variant">Resets after 20 requests</p>
+                        <span id="paymentStatus" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">Payment Required</span>
+                    </div>
+                </div>
+                <div class="ml-auto flex items-center gap-3">
+                    <button id="resetCounterBtn" class="px-3 py-1.5 text-xs bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 rounded-full text-red-400 font-bold transition-all active:scale-95 flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[14px]">restart_alt</span>Reset
+                    </button>
+                    <div class="text-right">
+                        <span id="apiCountDisplay" class="text-3xl font-black text-primary font-headline">0</span>
+                        <span class="text-on-surface-variant text-sm font-body">/20</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
+                <div id="apiCountBar" class="h-2 rounded-full bg-gradient-to-r from-cyan-400 to-primary transition-all duration-500" style="width:0%"></div>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+                <p class="text-xs text-on-surface-variant" id="apiCountNote">0 requests sent this cycle</p>
+                <p class="text-xs text-orange-400 font-bold hidden" id="paymentWarning">⚡ Payment will trigger at 20</p>
+            </div>
+            <p class="text-xs text-on-surface-variant/50 mt-1 truncate" id="lastTxLine" style="display:none">
+                Last tx: <span id="lastTxHash" class="font-mono"></span>
+            </p>
+        </section>
+
         <!-- API Key Inputs Grid -->
         <div class="space-y-8 mb-16">
             
